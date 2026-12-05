@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dicts, path, staticLangs, type Lang } from '../../i18n';
+import { archive, programIds } from '../../data/site';
+
+export const getStaticPaths = () => staticLangs();
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang];
+const a = t.archive;
+---
+<Base lang={lang} sub="archive" title={a.title} description={a.description}>
+  <div class="wrap casepage">
+    <p><a class="textlink" href={`${path(lang)}#community`}>← {t.casePage.back}</a></p>
+    <h1>{a.title}</h1>
+    <p class="value">{a.intro}</p>
+    <table class="archive">
+      <thead><tr><th scope="col">{a.cols.date}</th><th scope="col">{a.cols.event}</th><th scope="col">{a.cols.role}</th><th scope="col">{a.cols.project}</th><th scope="col">{a.cols.result}</th></tr></thead>
+      <tbody>
+        {archive.map(([id, date]) => {
+          const r = a.rows[id];
+          return (
+            <tr>
+              <td class="date">{date}</td>
+              <th scope="row">{r.event}</th>
+              <td data-label={a.cols.role}>{r.role}</td>
+              <td data-label={a.cols.project} class:list={{ empty: !r.project }}>{r.project}</td>
+              <td data-label={a.cols.result} class:list={{ empty: !r.result }}>{r.result}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    <h2>{a.programsTitle}</h2>
+    <table class="archive">
+      <thead><tr><th scope="col">{a.programCols.period}</th><th scope="col">{a.programCols.program}</th><th scope="col">{a.programCols.role}</th></tr></thead>
+      <tbody>
+        {programIds.map((id) => <tr><td class="date">{a.programs[id].period}</td><th scope="row">{a.programs[id].program}</th><td data-label={a.programCols.role}>{a.programs[id].role}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+</Base>

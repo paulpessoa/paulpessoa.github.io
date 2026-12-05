@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { dicts, htmlLang, langs, path } from '../i18n';
+---
+<Base lang="en" noindex title={dicts.en.notFound.title}>
+  <div class="wrap casepage">
+    <h1>404</h1>
+    {langs.map((l) => (
+      <div lang={htmlLang[l]}>
+        <h2>{dicts[l].notFound.title}</h2>
+        <p>{dicts[l].notFound.text} <a class="textlink" href={path(l)}>{dicts[l].notFound.back}</a></p>
+      </div>
+    ))}
+  </div>
+</Base>

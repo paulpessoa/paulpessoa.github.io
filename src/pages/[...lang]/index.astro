@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import Photo from '../../components/Photo.astro';
+import portrait from '../../assets/portrait.png';
+import { dicts, path, staticLangs, type Lang } from '../../i18n';
+import { cases, hackathonIds, hackathonPhotos, links, mcpTools, mentoringIds, mentoringPhotos, productIds, products } from '../../data/site';
+
+export const getStaticPaths = () => staticLangs();
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang];
+const caseShots: Record<string, string> = { menvo: 'menvo', tanatv: 'tanatv-admin' };
+---
+<Base lang={lang}>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Paul Pessoa</h1>
+      <p class="role">{t.hero.role}</p>
+      <p class="years">{t.hero.years}</p>
+      <p class="value">{t.hero.value}</p>
+      <p class="actions">
+        <a class="btn primary" href="#work">{t.hero.seeWork}</a>
+        <a class="btn" href={links.linkedin} rel="me">LinkedIn</a>
+        <a class="btn" href={links.github} rel="me">GitHub</a>
+      </p>
+    </div>
+    <Image class="portrait" src={portrait} alt={t.hero.portraitAlt} widths={[160, 320, 640]} sizes="(min-width: 800px) 300px, 96px" format="webp" loading="eager" />
+    <ul class="proofs">
+      {t.hero.proofs.map((p) => <li><b>{p.title}</b><span>{p.text}</span><small>{p.source}</small></li>)}
+    </ul>
+    <dl class="availability">
+      {t.hero.availability.map((a) => <div><dt>{a.label}</dt><dd>{a.value}</dd></div>)}
+    </dl>
+  </section>
+
+  <section id="work" class="band">
+    <div class="wrap">
+      <h2>{t.work.title}</h2>
+      <p class="intro">{t.work.intro}</p>
+      {cases.map((c) => {
+        const s = t.cases[c.id];
+        return (
+          <article class="case">
+            <a class="case-media" href={path(lang, `work/${c.id}`)} tabindex="-1" aria-hidden="true">
+              <Shot name={caseShots[c.id]!} alt="" />
+            </a>
+            <div class="case-body">
+              <p class="kicker">{s.kicker}</p>
+              <h3>{s.title}</h3>
+              <p class="status">{s.status}{c.privateCode && ` · ${t.work.privateCode}`}</p>
+              <p>{s.summary}</p>
+              <ul class="tags">{c.stack.map((x) => <li>{x}</li>)}</ul>
+              <p class="actions">
+                <a class="btn primary" href={path(lang, `work/${c.id}`)}>{t.work.readCase}<span class="sr">: {s.title}</span></a>
+                {c.live && <a class="textlink" href={c.live}>{t.work.live}</a>}
+              </p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="experience" class="wrap section">
+    <h2>{t.experience.title}</h2>
+    <ol class="timeline">
+      {t.experience.items.map((e) => (
+        <li>
+          <p class="period">{e.period}</p>
+          <div>
+            <h3>{e.role}</h3>
+            <p class="org">{e.org}</p>
+            <ul class="points">{e.points.map((x) => <li>{x}</li>)}</ul>
+            <ul class="tags">{e.tags.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="muted">{t.experience.earlier}</p>
+  </section>
+
+  <section id="products" class="band">
+    <div class="wrap">
+      <h2>{t.products.title}</h2>
+      <p class="intro">{t.products.intro}</p>
+      <ul class="cards">
+        {productIds.map((id) => {
+          const p = products[id];
+          const s = t.products.items[id];
+          return (
+            <li class="card">
+              {p.shot ? <Shot name={p.shot} alt={s.alt} sizes="(min-width: 900px) 360px, (min-width: 600px) 50vw, 100vw" /> : (
+                <div class="shot terminal" role="img" aria-label={s.alt}>
+                  <p aria-hidden="true">{t.products.mcpCaption}</p>
+                  <ul aria-hidden="true">{mcpTools.map((x) => <li>{x}</li>)}</ul>
+                </div>
+              )}
+              <div class="card-body">
+                <h3>{s.name}</h3>
+                <p class="status">{s.status}</p>
+                <p>{s.line}</p>
+                <ul class="tags">{p.stack.map((x) => <li>{x}</li>)}</ul>
+                <p class="card-links">
+                  {p.repo && <a class="textlink" href={p.repo}>{t.products.code}<span class="sr">: {s.name}</span></a>}
+                  {p.live && <a class="textlink" href={p.live}>{t.products.open}<span class="sr">: {s.name}</span></a>}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section id="community" class="wrap section">
+    <h2>{t.community.title}</h2>
+    <p class="intro">{t.community.intro}</p>
+    <h3 class="sub">{t.community.hackathonsTitle}</h3>
+    <ul class="events">
+      {hackathonIds.map((id) => {
+        const h = t.community.hackathons[id];
+        const l = t.community.labels;
+        const rows = [[l.problem, h.problem], [l.built, h.built], [l.role, h.role], [l.result, h.result], [l.after, h.after]].filter((r) => r[1]);
+        return (
+          <li class="event">
+            <Photo name={hackathonPhotos[id]} alt={h.photoAlt} />
+            <p class="period">{h.date}</p>
+            <h4>{h.name}</h4>
+            <dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </li>
+        );
+      })}
+    </ul>
+    <h3 class="sub">{t.community.mentoringTitle}</h3>
+    <p class="intro">{t.community.mentoringIntro}</p>
+    <ul class="mentoring">
+      {mentoringIds.map((id) => {
+        const m = t.community.mentoring[id];
+        return (
+          <li>
+            <Photo name={mentoringPhotos[id]} alt={m.photoAlt} />
+            <h4>{m.name}</h4>
+            <p class="period">{m.period}</p>
+            <p>{m.text}</p>
+          </li>
+        );
+      })}
+    </ul>
+    <p><a class="textlink" href={path(lang, 'archive')}>{t.community.archiveLink}</a></p>
+  </section>
+
+  <section id="about" class="band">
+    <div class="wrap">
+      <h2>{t.about.title}</h2>
+      <h3 class="sr">{t.about.principlesTitle}</h3>
+      <ul class="principles">{t.about.principles.map((p) => <li><h4>{p.heading}</h4><p>{p.text}</p></li>)}</ul>
+      <div class="two">
+        <div>
+          <h3>{t.about.aiTitle}</h3>
+          <p>{t.about.aiText}</p>
+          <h3>{t.about.skillsTitle}</h3>
+          <dl class="skills">{t.about.skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}</dl>
+        </div>
+        <div>
+          <h3>{t.about.educationTitle}</h3>
+          <ul class="points">{t.about.education.map((e) => <li>{e}</li>)}</ul>
+          <h3>{t.about.languagesTitle}</h3>
+          <p>{t.about.languages}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

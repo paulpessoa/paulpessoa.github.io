@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** Optional event photo: renders nothing until a file with this name exists in src/assets/events. */
+interface Props { name: string; alt: string }
+const { name, alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/events/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true });
+const hit = Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.[^.]+$/, '') === name);
+---
+{hit && <Image class="photo" src={hit[1].default} alt={alt} width={720} height={450} fit="cover" format="webp" loading="lazy" />}

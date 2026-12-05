@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** Screenshot with a thin frame. Looks up files in src/assets/shots by name. */
+interface Props { name: string; alt: string; phone?: boolean; eager?: boolean; sizes?: string }
+const { name, alt, phone = false, eager = false, sizes = '(min-width: 900px) 560px, 100vw' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.png', { eager: true });
+const file = files[`../assets/shots/${name}.png`];
+if (!file) throw new Error(`Missing screenshot: src/assets/shots/${name}.png`);
+const widths = phone ? [260, 390, 520] : [400, 640, 960, 1280];
+---
+<div class:list={['shot', { phone }]}>
+  <Image src={file.default} alt={alt} widths={widths.filter((w) => w <= file.default.width)} sizes={phone ? '260px' : sizes} format="webp" quality={82} loading={eager ? 'eager' : 'lazy'} />
+</div>

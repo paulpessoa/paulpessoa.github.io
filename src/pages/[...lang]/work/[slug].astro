@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Shot from '../../../components/Shot.astro';
+import { dicts, langs, path, type Lang } from '../../../i18n';
+import { cases, type CaseId } from '../../../data/site';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => cases.map((c) => ({ params: { lang: lang === 'en' ? undefined : lang, slug: c.id }, props: { lang, id: c.id } })));
+
+const { lang, id } = Astro.props as { lang: Lang; id: CaseId };
+const t = dicts[lang];
+const s = t.cases[id];
+const meta = cases.find((c) => c.id === id)!;
+const shots: Record<CaseId, { name: string; phone?: boolean }[]> = {
+  menvo: [{ name: 'menvo' }, { name: 'menvo-quiz' }, { name: 'menvo-mobile', phone: true }],
+  tanatv: [{ name: 'tanatv-admin' }, { name: 'tanatv-player' }],
+};
+const [first, ...rest] = shots[id];
+---
+<Base lang={lang} sub={`work/${id}`} title={s.title} description={s.summary}>
+  <article class="wrap casepage">
+    <p><a class="textlink" href={`${path(lang)}#work`}>← {t.casePage.back}</a></p>
+    <p class="kicker">{s.kicker}</p>
+    <h1>{s.title}</h1>
+    <p class="status">{s.status}</p>
+    <p class="value">{s.summary}</p>
+    {meta.live && <p class="actions"><a class="btn primary" href={meta.live}>{t.casePage.visit}</a></p>}
+    {first ? <figure><Shot name={first.name} alt={s.captions[0]!} eager sizes="(min-width: 1000px) 960px, 100vw" /><figcaption>{s.captions[0]}</figcaption></figure> : null}
+    <dl class="facts">{s.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+    <ul class="tags">{meta.stack.map((x) => <li>{x}</li>)}</ul>
+    <div class="prose">
+      {s.sections.map((sec) => (
+        <section>
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => <p>{p}</p>)}
+          {sec.bullets && <ul class="points">{sec.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </section>
+      ))}
+    </div>
+    {rest.length > 0 && (
+      <div class:list={['gallery', { mixed: rest.some((r) => r.phone) }]}>
+        {rest.map((r, i) => <figure><Shot name={r.name} phone={r.phone} alt={s.captions[i + 1]!} /><figcaption>{s.captions[i + 1]}</figcaption></figure>)}
+      </div>
+    )}
+  </article>
+</Base>
