@@ -199,6 +199,6 @@ export const pt: Dict = {
     },
   },
   casePage: { back: 'Voltar ao início', visit: 'Abrir o produto no ar' },
-  footer: { contact: 'Contato', note: 'Site estático feito com Astro. Sem rastreamento.' },
+  footer: { contact: 'Contato', note: 'Sem rastreamento.' },
   notFound: { title: 'Página não encontrada', text: 'O endereço pode ter mudado.', back: 'Ir para o início' },
 };
