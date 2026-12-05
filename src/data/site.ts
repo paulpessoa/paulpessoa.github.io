@@ -13,12 +13,13 @@ export const cases: { id: CaseId; live?: string; privateCode: boolean; stack: st
   { id: 'tanatv', live: 'https://tanatv.vercel.app', privateCode: true, stack: ['Next.js', 'Neon Postgres', 'Drizzle', 'Better Auth', 'Cloudflare R2', 'Roku', 'webOS'] },
 ];
 
-export const productIds = ['estagionauta', 'gagaList', 'mcp', 'elm327', 'leilometro', 'notidem', 'umamusica', 'recpass'] as const;
+export const productIds = ['estagionauta', 'gagaList', 'alexa', 'mcp', 'elm327', 'leilometro', 'notidem', 'umamusica', 'recpass'] as const;
 export type ProductId = (typeof productIds)[number];
 
 export const products: Record<ProductId, { repo?: string; live?: string; shot?: string; stack: string[] }> = {
   estagionauta: { repo: gh('estagionauta'), live: 'https://estagionauta.com.br', shot: 'estagionauta', stack: ['React', 'Vite', 'Hono', 'Supabase', 'Stripe'] },
   gagaList: { live: 'https://gaga-list.vercel.app', shot: 'gaga-list', stack: ['Next.js', 'PWA', 'Supabase', 'Stripe', 'MCP'] },
+  alexa: { stack: ['Alexa Skills Kit', 'LLM', 'Zod', 'OAuth 2.0', 'Supabase RLS'] },
   mcp: { repo: gh('estagionauta-mcp'), stack: ['TypeScript', 'MCP SDK', 'Cloudflare Workers'] },
   elm327: { repo: gh('elm327-scanner'), live: 'https://paulpessoa.github.io/elm327-scanner/', shot: 'elm327', stack: ['JavaScript', 'Web Bluetooth', 'Web Serial', 'PWA'] },
   leilometro: { repo: gh('leilometro-extensao'), live: 'https://chromewebstore.google.com/detail/oifmcimfbbbjenddghinhddmmihfolpi/', shot: 'leilometro', stack: ['Chrome MV3', 'JavaScript', 'node:test'] },

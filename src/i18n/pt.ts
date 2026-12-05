@@ -81,6 +81,7 @@ export const pt: Dict = {
     items: {
       estagionauta: { name: 'Estagionauta', line: 'Ferramentas para quem procura estágio: análise de currículo com IA, treino de entrevista, diretório de agências e quadro de candidaturas.', status: 'No ar', alt: 'Página inicial do Estagionauta' },
       gagaList: { name: 'GagaList', line: 'Lista de compras compartilhada em PWA, com itens por foto, voz ou chat. Inclui um worker MCP e uma skill da Alexa.', status: 'No ar', alt: 'Página inicial do GagaList' },
+      alexa: { name: 'Um cérebro novo para a Alexa', line: 'Skill do GagaList em que a Alexa só ouve: uma única intent captura a frase inteira e um modelo de linguagem entende o pedido. Dá para falar do seu jeito, citar vários itens, responder de qual lista e desfazer. O mesmo desenho serve para outros aplicativos com API.', status: 'Skill própria do GagaList, em português', alt: 'Fluxo da skill: a Alexa captura a frase, o modelo interpreta, o banco executa e a Alexa responde' },
       mcp: { name: 'estagionauta-mcp', line: 'Servidor MCP que entrega 7 ferramentas do Estagionauta a assistentes de IA, local por stdio ou hospedado em Cloudflare Workers.', status: 'Código público, MIT', alt: 'Lista das ferramentas expostas pelo servidor MCP' },
       elm327: { name: 'ELM327 Scanner', line: 'Diagnóstico OBD-II do carro no navegador, por Bluetooth ou serial. Sem build, sem conta, os dados ficam no aparelho. Tem modo demonstração.', status: 'No ar', alt: 'Três telas do scanner no celular em modo demonstração: mostradores, modo simples e sondas lambda' },
       leilometro: { name: 'Leilômetro', line: 'Extensão do Chrome que calcula custo total e lance máximo em páginas de leilão de veículos.', status: 'Na Chrome Web Store', alt: 'Site do Leilômetro' },
@@ -89,6 +90,8 @@ export const pt: Dict = {
       recpass: { name: 'RecPass', line: 'Check-in por tag NFC com agente de mobilidade e acessibilidade para um festival no Bairro do Recife. As rotas seguem o perfil de mobilidade da pessoa.', status: 'Prova de conceito', alt: 'Painel da organização e app do participante do RecPass' },
     },
     mcpCaption: 'Ferramentas expostas pelo servidor',
+    alexaCaption: 'Do pedido falado à resposta',
+    alexaSteps: ['Você fala do seu jeito', 'A Alexa captura a frase inteira', 'O modelo escolhe a ação e os dados', 'O banco executa com as permissões do usuário', 'A resposta vem do que de fato aconteceu'],
   },
   community: {
     title: 'Hackathons e mentoria',

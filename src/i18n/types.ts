@@ -28,7 +28,7 @@ export interface Dict {
   work: { title: string; intro: string; readCase: string; live: string; privateCode: string };
   cases: Record<CaseId, CaseStudy>;
   experience: { title: string; items: { role: string; org: string; period: string; points: string[]; tags: string[] }[]; earlier: string };
-  products: { title: string; intro: string; code: string; open: string; items: Record<ProductId, { name: string; line: string; status: string; alt: string }>; mcpCaption: string };
+  products: { title: string; intro: string; code: string; open: string; items: Record<ProductId, { name: string; line: string; status: string; alt: string }>; mcpCaption: string; alexaCaption: string; alexaSteps: string[] };
   community: {
     title: string;
     intro: string;

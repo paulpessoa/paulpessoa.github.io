@@ -81,6 +81,7 @@ export const en: Dict = {
     items: {
       estagionauta: { name: 'Estagionauta', line: 'Tools for students looking for an internship: AI resume analysis, interview practice, agency directory and an application board.', status: 'Live', alt: 'Estagionauta home page' },
       gagaList: { name: 'GagaList', line: 'Shared shopping lists as a PWA, with items added from photo, voice or chat. Includes an MCP worker and an Alexa skill.', status: 'Live', alt: 'GagaList home page' },
+      alexa: { name: 'A new brain for Alexa', line: 'A GagaList skill where Alexa only listens: a single intent captures the whole sentence and a language model understands the request. You can speak your own way, mention several items, answer which list you mean and undo. The same design fits other apps with an API.', status: 'GagaList own skill, in Portuguese', alt: 'Skill flow: Alexa captures the sentence, the model interprets it, the database runs it and Alexa answers' },
       mcp: { name: 'estagionauta-mcp', line: 'MCP server that gives AI assistants 7 Estagionauta tools, locally over stdio or hosted on Cloudflare Workers.', status: 'Public code, MIT', alt: 'List of the tools exposed by the MCP server' },
       elm327: { name: 'ELM327 Scanner', line: 'OBD-II car diagnostics in the browser over Bluetooth or serial. No build, no account, data stays on the device. Has a demo mode.', status: 'Live', alt: 'Three phone screens of the scanner in demo mode: gauges, simple mode and oxygen sensors' },
       leilometro: { name: 'Leilômetro', line: 'Chrome extension that works out total cost and maximum bid on vehicle auction pages.', status: 'On the Chrome Web Store', alt: 'Leilômetro website' },
@@ -89,6 +90,8 @@ export const en: Dict = {
       recpass: { name: 'RecPass', line: 'NFC tag check-in with a mobility and accessibility agent for a festival in old Recife. Routes adapt to the visitor’s mobility profile.', status: 'Proof of concept', alt: 'RecPass organiser panel and participant app' },
     },
     mcpCaption: 'Tools exposed by the server',
+    alexaCaption: 'From spoken request to answer',
+    alexaSteps: ['You speak your own way', 'Alexa captures the whole sentence', 'The model picks the action and the data', 'The database runs it with the user permissions', 'The answer comes from what really happened'],
   },
   community: {
     title: 'Hackathons and mentoring',

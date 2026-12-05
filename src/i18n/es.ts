@@ -81,6 +81,7 @@ export const es: Dict = {
     items: {
       estagionauta: { name: 'Estagionauta', line: 'Herramientas para quien busca prácticas: análisis de currículum con IA, ensayo de entrevistas, directorio de agencias y tablero de candidaturas.', status: 'En línea', alt: 'Página de inicio de Estagionauta' },
       gagaList: { name: 'GagaList', line: 'Lista de compras compartida en PWA, con productos por foto, voz o chat. Incluye un worker MCP y una skill de Alexa.', status: 'En línea', alt: 'Página de inicio de GagaList' },
+      alexa: { name: 'Un cerebro nuevo para Alexa', line: 'Skill de GagaList en la que Alexa solo escucha: una única intención captura la frase completa y un modelo de lenguaje entiende el pedido. Se puede hablar con naturalidad, citar varios productos, aclarar de qué lista y deshacer. El mismo diseño sirve para otras aplicaciones con API.', status: 'Skill propia de GagaList, en portugués', alt: 'Flujo de la skill: Alexa captura la frase, el modelo la interpreta, la base de datos la ejecuta y Alexa responde' },
       mcp: { name: 'estagionauta-mcp', line: 'Servidor MCP que ofrece 7 herramientas de Estagionauta a asistentes de IA, en local por stdio o alojado en Cloudflare Workers.', status: 'Código público, MIT', alt: 'Lista de herramientas expuestas por el servidor MCP' },
       elm327: { name: 'ELM327 Scanner', line: 'Diagnóstico OBD-II del coche en el navegador, por Bluetooth o serie. Sin build, sin cuenta, los datos quedan en el dispositivo. Tiene modo demostración.', status: 'En línea', alt: 'Tres pantallas del escáner en el móvil en modo demostración: indicadores, modo simple y sondas lambda' },
       leilometro: { name: 'Leilômetro', line: 'Extensión de Chrome que calcula el coste total y la puja máxima en páginas de subastas de vehículos.', status: 'En Chrome Web Store', alt: 'Sitio de Leilômetro' },
@@ -89,6 +90,8 @@ export const es: Dict = {
       recpass: { name: 'RecPass', line: 'Registro por etiqueta NFC con un agente de movilidad y accesibilidad para un festival en el barrio antiguo de Recife. Las rutas siguen el perfil de movilidad de cada persona.', status: 'Prueba de concepto', alt: 'Panel de la organización y app del participante de RecPass' },
     },
     mcpCaption: 'Herramientas expuestas por el servidor',
+    alexaCaption: 'Del pedido hablado a la respuesta',
+    alexaSteps: ['Hablas a tu manera', 'Alexa captura la frase completa', 'El modelo elige la acción y los datos', 'La base de datos ejecuta con los permisos del usuario', 'La respuesta sale de lo que realmente ocurrió'],
   },
   community: {
     title: 'Hackatones y mentoría',

@@ -92,8 +92,8 @@ const caseShots: Record<string, string> = { menvo: 'menvo', tanatv: 'tanatv-admi
             <li class="card">
               {p.shot ? <Shot name={p.shot} alt={s.alt} sizes="(min-width: 900px) 360px, (min-width: 600px) 50vw, 100vw" /> : (
                 <div class="shot terminal" role="img" aria-label={s.alt}>
-                  <p aria-hidden="true">{t.products.mcpCaption}</p>
-                  <ul aria-hidden="true">{mcpTools.map((x) => <li>{x}</li>)}</ul>
+                  <p aria-hidden="true">{id === 'alexa' ? t.products.alexaCaption : t.products.mcpCaption}</p>
+                  <ul aria-hidden="true">{(id === 'alexa' ? t.products.alexaSteps : mcpTools).map((x) => <li>{x}</li>)}</ul>
                 </div>
               )}
               <div class="card-body">
