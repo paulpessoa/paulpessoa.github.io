@@ -41,6 +41,7 @@ export interface Dict {
     archiveLink: string;
   };
   about: {
+    photoAlt: string;
     title: string;
     principlesTitle: string;
     principles: { heading: string; text: string }[];
