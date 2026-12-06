@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
 import Photo from '../../components/Photo.astro';
 import portrait from '../../assets/portrait.png';
+import working from '../../assets/working.jpg';
 import { dicts, path, staticLangs, type Lang } from '../../i18n';
 import { cases, hackathonIds, hackathonPhotos, links, mcpTools, mentoringIds, mentoringPhotos, productIds, products } from '../../data/site';
 
@@ -167,6 +168,7 @@ const caseShots: Record<string, string> = { menvo: 'menvo', tanatv: 'tanatv-admi
           <ul class="points">{t.about.education.map((e) => <li>{e}</li>)}</ul>
           <h3>{t.about.languagesTitle}</h3>
           <p>{t.about.languages}</p>
+          <figure class="aboutphoto"><Image src={working} alt={t.about.photoAlt} widths={[360, 720]} sizes="(min-width: 800px) 360px, 100vw" format="webp" loading="lazy" /><figcaption>{t.about.photoAlt}</figcaption></figure>
         </div>
       </div>
     </div>

@@ -174,3 +174,7 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
   .archive td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
   .archive td.empty { display: none; }
 }
+
+.aboutphoto { margin-top: 1.5rem; max-width: 360px; }
+.aboutphoto img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.aboutphoto figcaption { margin-top: .4rem; font-size: .85rem; color: var(--muted); }

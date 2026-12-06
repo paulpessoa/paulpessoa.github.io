@@ -118,6 +118,7 @@ export const es: Dict = {
     archiveLink: 'Archivo completo de eventos y programas',
   },
   about: {
+    photoAlt: 'Trabajando frente al Dansk Arkitektur Center, en Copenhague',
     title: 'Cómo trabajo',
     principlesTitle: 'Principios',
     principles: [
