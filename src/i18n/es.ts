@@ -131,8 +131,9 @@ export const es: Dict = {
     skillsTitle: 'Stack',
     skills: [
       { group: 'Frontend', items: 'React, Next.js, TypeScript, Vue.js, Tailwind CSS, TanStack Query, Zustand, React Hook Form, Zod, Highcharts' },
-      { group: 'Backend y datos', items: 'Java 21, Spring Boot, Node.js, Python (FastAPI), REST, GraphQL, PostgreSQL, Supabase, Oracle' },
-      { group: 'Calidad y entrega', items: 'Playwright, Cypress, Jest, JUnit 5, SonarQube, GitLab CI, Docker, AWS, Azure' },
+      { group: 'Backend y datos', items: 'Java 21, Spring Boot, Node.js, Python (FastAPI), REST, GraphQL, integraciones con APIs de Google (Maps/Places, Calendar y Drive), PostgreSQL, Supabase, Firebase, Oracle' },
+      { group: 'Calidad y entrega', items: 'Playwright, Cypress, Jest, JUnit 5, SonarQube, GitLab CI, Docker, AWS, Azure, Google Cloud (Cloud Run, Cloud Build)' },
+      { group: 'IA aplicada', items: 'LangGraph, Gemini API, Lyria (modelo de generación de música de Google), Dialogflow' },
     ],
     educationTitle: 'Formación',
     education: ['Posgrado en Arquitectura de Software, 2026', 'Posgrado en Proyectos y Productos Digitales, 2025', 'Grado en Sistemas de Información, 2024', 'MBA en Gestión de Proyectos de TI, 2020', 'Grado en Administración, 2019', 'Microsoft Azure Fundamentals (AZ-900)'],
